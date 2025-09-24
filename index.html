@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>Login</h1>
+        <form action="" onsubmit="return validateForm()">
+            <input type="text" placeholder="User Name" id="username"><br>
+            <p id="userError" class="error"></p>
+            <input type="password" placeholder="Password" id="password"><br>
+            <p id="passError" class="error"></p>
+            <input type="submit">
+        </form>
+    </div>
+
+
+    <script>
+        let userName = document.getElementById("username");
+        let password = document.getElementById("password");
+        let flag = 1;
+
+    function validateForm(){
+            if(userName.value == ""){
+            document.getElementById("userError").innerHTML = "Username is Empty"; 
+            flag = 0;
+        }else if(userName.value.length < 3){
+            document.getElementById("userError").innerHTML = "Username is require min 3 char"; 
+            flag = 0;
+        }else{
+            document.getElementById("userError").innerHTML = "";
+            flag = 1;
+        }
+        if(password.value == ""){
+            document.getElementById("passError").innerHTML = "Password is Empty";
+            flag = 0;
+        }else{
+            document.getElementById("passError").innerHTML = "";
+            flag = 1;
+        }
+        if(flag){
+            return true;
+        }else{
+            return false;
+        }
+    }
+        
+    </script>
+    
+</body>
+</html>
